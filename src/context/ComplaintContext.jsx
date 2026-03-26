@@ -7,6 +7,8 @@ export function useComplaints() {
     return useContext(ComplaintContext);
 }
 
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 export function ComplaintProvider({ children }) {
     const { currentUser } = useAuth();
     const [complaints, setComplaints] = useState([]);
@@ -21,7 +23,7 @@ export function ComplaintProvider({ children }) {
 
         try {
             setLoading(true);
-            const res = await fetch('/api/complaints', {
+            const res = await fetch(`${API_URL}/api/complaints`, {
                 headers: {
                     Authorization: `Bearer ${currentUser.token}`
                 }
@@ -48,7 +50,7 @@ export function ComplaintProvider({ children }) {
         if (!currentUser) return;
         
         try {
-            const res = await fetch('/api/complaints', {
+            const res = await fetch(`${API_URL}/api/complaints`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -73,7 +75,7 @@ export function ComplaintProvider({ children }) {
         if (!currentUser || !currentUser.isAdmin) return;
         
         try {
-            const res = await fetch(`/api/complaints/${id}`, {
+            const res = await fetch(`${API_URL}/api/complaints/${id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',

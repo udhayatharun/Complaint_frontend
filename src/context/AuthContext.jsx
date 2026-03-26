@@ -6,6 +6,8 @@ export function useAuth() {
     return useContext(AuthContext);
 }
 
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 export function AuthProvider({ children }) {
     const [currentUser, setCurrentUser] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -22,7 +24,7 @@ export function AuthProvider({ children }) {
     }, []);
 
     async function signup(email, password, name) {
-        const res = await fetch('/api/auth/register', {
+        const res = await fetch(`${API_URL}/api/auth/register`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name, email, password })
@@ -39,7 +41,7 @@ export function AuthProvider({ children }) {
     }
 
     async function login(email, password) {
-        const res = await fetch('/api/auth/login', {
+        const res = await fetch(`${API_URL}/api/auth/login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password })

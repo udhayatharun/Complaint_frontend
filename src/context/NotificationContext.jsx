@@ -7,6 +7,8 @@ export function useNotifications() {
     return useContext(NotificationContext);
 }
 
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 export function NotificationProvider({ children }) {
     const { currentUser } = useAuth();
     const [notifications, setNotifications] = useState([]);
@@ -21,7 +23,7 @@ export function NotificationProvider({ children }) {
 
         try {
             setLoading(true);
-            const res = await fetch('/api/notifications', {
+            const res = await fetch(`${API_URL}/api/notifications`, {
                 headers: {
                     Authorization: `Bearer ${currentUser.token}`
                 }
@@ -48,7 +50,7 @@ export function NotificationProvider({ children }) {
         if (!currentUser || !currentUser.isAdmin) return;
 
         try {
-            const res = await fetch('/api/notifications', {
+            const res = await fetch(`${API_URL}/api/notifications`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
